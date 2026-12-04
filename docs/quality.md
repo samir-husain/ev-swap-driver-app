@@ -10,9 +10,9 @@ The app was built against a written API document. Instead of generated types (th
 
 | Layer | Runs in | What it proves |
 |---|---|---|
-| **Unit** (243 at release) | `node --test`, milliseconds, no React Native | Domain rules (swap gate, step view, validation, money), mappers against the response examples from the contract, transport behaviour (single-flight refresh, idempotency key reuse, error mapping) |
-| **API end-to-end** (16 journeys) | the real transport + endpoints + mappers against a steerable mock backend | Sign-in, KYC, stations, the full swap, dues, history, notifications, support, profile, and the failure modes (503, latency, expiry, station blocked, no charged battery, swap faults) |
-| **Device** (16 steps) | an emulator or a phone in Expo Go, driven by a runner that starts the mock and Metro | The real UI: sign-in, stations, a swap, receipt, dues, history, notifications, profile, sign-out; PASS/FAIL per step with screenshots of failures |
+| **Unit** (510, Dec 2026) | `node --test`, milliseconds, no React Native | Domain rules (swap gate, step view, validation, money), mappers against the response examples from the contract, transport behaviour (single-flight refresh, idempotency key reuse, error mapping) |
+| **API end-to-end** (91 scenarios) | the real transport + endpoints + mappers against a steerable mock backend | Sign-in, KYC, stations, the full swap, dues, history, notifications, support, profile, and the failure modes (503, latency, expiry, station blocked, no charged battery, swap faults) |
+| **Device** (18 steps) | an emulator or a phone in Expo Go, driven by a runner that starts the mock and Metro | The real UI: sign-in, stations, a swap, receipt, dues, history, notifications, profile, sign-out; PASS/FAIL per step with screenshots of failures |
 | **Live smoke** | read-only calls against the real server | Reachability and contract shape in each environment; never creates or changes data |
 
 The mock backend is a test double that follows the contract and can be steered through a QA endpoint. It proves the app matches the contract; it proves nothing about the real server, and the documentation says so. Production code has no mock mode.
@@ -21,7 +21,7 @@ The mock backend is a test double that follows the contract and can be steered t
 
 Before a build was called releasable:
 
-- `npm test` green (243/243) and `npm run test:e2e` green (16/16), run and recorded with the date.
+- `npm test` green (510/510) and `npm run test:e2e` green (91/91), run and recorded with the date.
 - Device run on an Android emulator against the mock, all 16 steps passing.
 - Frame-by-frame comparison with the Figma design (about 50 frames), each frame marked Match, Intended difference, Fixed, Gap or Code only. Intended differences were product decisions written down with the reason (for example: the design shows UPI and auto-pay screens; the contract excludes payments, so those stay non-functional and the Dues screen says so).
 - Security pass: tokens in the OS keystore only; KYC photos re-encoded without metadata and deleted after upload; screenshot blocking on KYC screens; Android backup off; no sensitive values in logs; test coordinates disabled in release builds.

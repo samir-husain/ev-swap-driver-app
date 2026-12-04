@@ -78,11 +78,11 @@ A network failure sets an `offline` flag and screens show "Showing saved data"; 
 
 ## Testing
 
-| Layer | What runs | Count at release |
+| Layer | What runs | Count (Dec 2026) |
 |---|---|---|
-| Unit | domain rules, mappers, transport, error mapping, and the response examples from the API document | **243 tests** |
-| API end-to-end | the real transport, endpoints and mappers against a steerable mock backend (sign-in, KYC, stations, full swap, dues, history, notifications, support, profile, failure modes) | **16 journeys** |
-| Device | a runner that starts the mock and Metro, opens the app in Expo Go on an emulator or phone and walks 16 steps with PASS/FAIL and screenshots of failures | 16 steps |
+| Unit | domain rules, mappers, transport, error mapping, and the response examples from the API document | **510 tests** |
+| API end-to-end | the real transport, endpoints and mappers against a steerable mock backend (sign-in, KYC, stations, full swap, dues, history, notifications, support, profile, failure modes) | **91 scenarios** |
+| Device | a runner that starts the mock and Metro, opens the app in Expo Go on an emulator or phone and walks 18 steps with PASS/FAIL and screenshots of failures | 18 steps |
 | Live smoke | read-only checks against the real server; never creates or changes data | per environment |
 
 The mock backend follows the contract and can be steered (KYC state, dues, station blocked, no charged battery, swap faults, expiry, 503, latency). It proves the app matches the contract; the live smoke test proves the server is reachable. Production code has no mock mode.
